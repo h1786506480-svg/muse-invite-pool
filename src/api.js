@@ -3,11 +3,9 @@
 
 const MAX_USES = 30; // 单个邀请码的兑换上限（以 Muse 内显示为准）
 const LIMITS = { submit: 5, claim: 20 }; // 每 IP 每日上限
-const PRIORITY_CODES = ["CQWMAI"]; // 站长自己的码，优先发放（用满/失效后自动回到轮换）
-const REMOVED_CODES = ["HWWSWA"]; // 已下架的码：不再发放，也不能重新提交进池
-// 一次性数据订正：站长确认 CQWMAI 的领取次数应为 15（原显示 209）。
-// 部署后首次 API 请求执行并写入标记，之后领取照常 +1，不会反复重置。
-const CLAIM_CORRECTIONS = [{ id: "2026-12-22-CQWMAI-claims-15", code: "CQWMAI", claims: 15 }];
+const PRIORITY_CODES = ["E8P3XR"]; // 站长自己的码，优先发放（用满/失效后自动回到轮换）
+const REMOVED_CODES = []; // 以后想下架某个码，填进这里，例如 ["ABC123"]
+const CLAIM_CORRECTIONS = []; // 无需沿用原作者的数据订正，留空即可
 let claimCorrectionsChecked = false;
 const placeholders = (list) => list.map(() => "?").join(", ");
 
